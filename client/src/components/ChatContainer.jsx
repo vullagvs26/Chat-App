@@ -21,10 +21,15 @@ const ChatContainer = () => {
   };
 
   const addMessage = (chat) => {
+    const sentAt = new Date().toLocaleTimeString([], {
+      hour: "2-digit",
+      minute: "2-digit",
+    });
     const newChat = {
       ...chat,
       user: localStorage.getItem("user"),
       avatar: localStorage.getItem("avatar"),
+      sentAt,
     };
     setChats([...chats, newChat]);
     sendToSocket([...chats, newChat]);
@@ -37,13 +42,13 @@ const ChatContainer = () => {
   };
 
   return (
-    <div>
+    <div className="chat_card">
       {user ? (
         <div>
           <div className="chats_header">
             <h4>Username:{user} </h4>
             <p>
-              <FaUser className="chats_icon" /> Vincent
+              <FaUser className="chats_icon" />
             </p>
             <p className="chats_logout" onClick={logout}>
               <strong>Logout</strong>

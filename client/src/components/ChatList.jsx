@@ -1,23 +1,29 @@
 import React from "react";
 
-function SenderChat({ message, username, avatar }) {
+function SenderChat({ message, username, avatar, sentAt }) {
   return (
     <div className="chat_sender">
       <img src={avatar} alt="Sender" />
       <p>
-        <strong>{username}</strong> {message}
+        <strong>{username}</strong>
+        <br />
+        {message}
       </p>
+      <span className="chat_timestamp">{sentAt}</span>
     </div>
   );
 }
 
-function ReceiverChat({ message, username, avatar }) {
+function ReceiverChat({ message, username, avatar, sentAt }) {
   return (
     <div className="chat_receiver">
       <img src={avatar} alt="Receiver" />
       <p>
-        <strong>{username}</strong> {message}
+        <strong>{username}</strong>
+        <br />
+        {message}
       </p>
+      <span className="chat_timestamp">{sentAt}</span>
     </div>
   );
 }
@@ -34,6 +40,7 @@ const ChatList = ({ chats }) => {
             message={chat.message}
             username={chat.user}
             avatar={chat.avatar}
+            sentAt={chat.sentAt}
           />
         ) : (
           <ReceiverChat
@@ -41,6 +48,7 @@ const ChatList = ({ chats }) => {
             message={chat.message}
             username={chat.user}
             avatar={chat.avatar}
+            sentAt={chat.sentAt}
           />
         )
       )}
